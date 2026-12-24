@@ -1,0 +1,1 @@
+const r=require('express').Router(),c=require('../controllers/workshopController'),auth=require('../middleware/authMiddleware'),admin=require('../middleware/adminMiddleware');r.get('/',auth,c.list);r.get('/:id',auth,c.get);r.post('/',auth,admin,c.create);r.put('/:id',auth,admin,c.update);r.delete('/:id',auth,admin,c.remove);module.exports=r;

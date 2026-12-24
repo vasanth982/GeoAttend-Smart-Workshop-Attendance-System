@@ -1,0 +1,1 @@
+const r=require('express').Router(),c=require('../controllers/studentController'),auth=require('../middleware/authMiddleware'),student=require('../middleware/studentMiddleware');r.use(auth,student);r.get('/profile',c.profile);r.get('/workshops',c.workshops);r.post('/workshops/:id/register',c.registerWorkshop);r.get('/attendance',c.attendance);module.exports=r;

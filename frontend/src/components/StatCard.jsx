@@ -1,0 +1,1 @@
+export default function StatCard({icon:Icon,label,value,color='blue'}){return <div className="stat-card"><div className={`stat-icon ${color}`}>{Icon&&<Icon size={22}/>}</div><div><span>{label}</span><strong>{value}</strong></div></div>}

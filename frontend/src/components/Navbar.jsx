@@ -1,0 +1,1 @@
+import{Bell,User}from'lucide-react';import{useAuth}from'../context/AuthContext';export default function Navbar(){const{user}=useAuth();return <header className="topbar"><div><strong>{user?.full_name||'GeoAttend'}</strong><small>{user?.role||'Guest'}</small></div><div className="top-actions"><Bell size={20}/><span className="avatar"><User size={18}/></span></div></header>}
