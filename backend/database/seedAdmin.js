@@ -16,12 +16,21 @@ async function seedAdmin() {
     throw new Error('ADMIN_EMAIL must be a valid email address of at most 100 characters.');
   }
 
+  const useSsl = String(process.env.DB_SSL || '').trim().toLowerCase() === 'true';
+  const sslConfig = useSsl
+    ? {
+        rejectUnauthorized: true,
+        ...(process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA.replace(/\\n/g, '\n') } : {}),
+      }
+    : undefined;
+
   const connection = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'geoattend_db',
+    ...(sslConfig ? { ssl: sslConfig } : {}),
   });
   try {
     await connection.beginTransaction();

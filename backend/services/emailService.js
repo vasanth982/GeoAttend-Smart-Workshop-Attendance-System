@@ -34,7 +34,7 @@ exports.announcementContent=(workshop)=>{
  const title=escapeHtml(workshop.title),description=escapeHtml(workshop.description||'No additional description provided.');
  const date=escapeHtml(workshop.workshop_date),start=escapeHtml(workshop.start_time),end=escapeHtml(workshop.end_time),venue=escapeHtml(workshop.venue_name||'College Convocation Hall');
  const radius=geofence.radiusMeters;
- const frontendUrl=(process.env.FRONTEND_URL||'http://localhost:5173').replace(/\/+$/,'');
+ const frontendUrl=(process.env.FRONTEND_URL||process.env.RENDER_EXTERNAL_URL||'http://localhost:5173').replace(/\/+$/,'');
  const registerUrl=`${frontendUrl}/student/login?redirect=/student/workshops/${encodeURIComponent(workshop.id)}`;
  const subject=`NEW WORKSHOP ANNOUNCEMENT – ${workshop.title}`;
  const text=`Dear Student,\n\nA new workshop has been announced.\n\nWorkshop: ${workshop.title}\nDescription: ${workshop.description||''}\nDate: ${workshop.workshop_date}\nTime: ${workshop.start_time} - ${workshop.end_time}\nVenue: ${venue}\n\nRegister at: ${registerUrl}\n\nAttendance must be marked within ${radius} metres of the Convocation Hall.\n\nGeoAttend Workshop Administration Team`;

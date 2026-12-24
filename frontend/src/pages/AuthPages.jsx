@@ -33,7 +33,7 @@ export function AuthPage({ admin = false, register = false }) {
       if (error.response) {
         toast.error(error.response.data?.message || `Server returned status ${error.response.status}`);
       } else if (error.request) {
-        toast.error('Cannot reach the backend. Check that port 5000 is running and CORS is enabled.');
+        toast.error('Cannot reach the backend server. Please verify the service is running and try again.');
       } else {
         toast.error(`Request error: ${error.message}`);
       }
